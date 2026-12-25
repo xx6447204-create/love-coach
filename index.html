@@ -1,309 +1,722 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>恋爱军师</title>
-    <!-- 引入 Font Awesome 图标库，用于支持星芒图标 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f4f6f8; 
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>恋爱军师｜她这句话到底什么意思？</title>
+  <meta name="description" content="输入她的话或上传聊天截图，军师帮你破译潜台词，并给出反向推拉、高框架反击、降维打击三种话术。">
+  <meta name="theme-color" content="#7c3aed">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="恋爱军师｜她这句话到底什么意思？">
+  <meta property="og:description" content="上传聊天截图，军师帮你看信号、选回复。">
+  <meta property="og:url" content="https://www.lovehelper.top/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Cpath d='M28 34h44v30H48l-14 12v-12h-6z' fill='white'/%3E%3Ccircle cx='40' cy='49' r='4' fill='%237c3aed'/%3E%3Ccircle cx='52' cy='49' r='4' fill='%237c3aed'/%3E%3Ccircle cx='64' cy='49' r='4' fill='%237c3aed'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2b5297;
+      --primary-dark: #20407a;
+      --plum: #8a4b7c;
+      --pink: #ec4899;
+      --blue: #2b5297;
+      --green: #07875f;
+      --green-bg: #e7f7f0;
+      --amber: #a15c00;
+      --amber-bg: #fff3d6;
+      --red: #c2413a;
+      --red-bg: #fff0ef;
+      --shadow: 0 12px 32px rgba(15, 23, 42, .06);
+      --radius: 20px;
+    }
 
-        /* 顶部标题区域 */
-        .header-container {
-            text-align: center;
-            margin-top: 35px;     
-            margin-bottom: 20px;  
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
 
-        /* 大标题：融合了图标与文字居中，并 100% 还原 image_26de41.png 的暗梅紫颜色 */
-        .header-title-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px; /* 图标和文字的间距 */
-            /* 精准提取原图的经典暗梅紫色号 */
-            color: #8a4b7c; 
-        }
+    button, textarea, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(124, 58, 237, .28);
+      outline-offset: 2px;
+    }
 
-        .header-title-wrapper i {
-            font-size: 30px; /* 图标大小与文字呼应 */
-        }
+    .page {
+      width: min(600px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 34px 0 42px;
+    }
 
-        .header-container h1 {
-            font-size: 32px;
-            color: inherit; /* 继承外层的暗梅紫色 */
-            margin: 0;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
 
-        /* 副标题：优雅的中灰色 */
-        .header-container p {
-            font-size: 14px;      
-            color: #4a5568;       
-            margin: 8px 0 0 0;
-            font-weight: 500;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
 
-        /* 白色卡片容器 */
-        .card-container {
-            background-color: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03), 0 5px 15px rgba(0, 0, 0, 0.02);
-            width: 90%;
-            max-width: 580px;
-            padding: 28px;
-            box-sizing: border-box;
-        }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--pink));
+      box-shadow: 0 10px 24px rgba(124, 58, 237, .28);
+      font-size: 20px;
+    }
 
-        /* 输入提示标签 */
-        .input-label {
-            display: flex;
-            align-items: center;
-            font-size: 16px;
-            color: #1e1b4b; 
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
 
-        .input-label i {
-            margin-right: 8px;
-            color: #6366f1; 
-            font-size: 18px;
-        }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e8eef8;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 8vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+    h1 .accent {
+      color: transparent;
+      background: linear-gradient(90deg, var(--primary), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
 
-        /* 输入框形态 */
-        textarea {
-            width: 100%;
-            height: 130px;
-            padding: 16px;
-            border: 1px solid #e2e8f0;
-            background-color: #f8fafc; 
-            border-radius: 16px;
-            font-size: 15px;
-            color: #334155;
-            resize: none;
-            box-sizing: border-box;
-            outline: none;
-            transition: all 0.2s ease;
-        }
+    .card {
+      background: #fff;
+      border: 1px solid #eef2f7;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 4vw, 28px);
+    }
 
-        textarea:focus {
-            border-color: #3b82f6;
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08);
-        }
+    .field { margin-bottom: 16px; }
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .field-hint { color: var(--muted); font-size: 12px; font-weight: 550; }
 
-        /* 绝杀按钮 */
-        .submit-btn {
-            width: 100%;
-            background-color: #2b5297; 
-            color: #ffffff;
-            border: none;
-            border-radius: 100px; 
-            padding: 15px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
+    .chip-row { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: #51445f;
+      padding: 7px 11px; white-space: nowrap;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: .18s ease;
+    }
+    .chip:hover { border-color: #cbb8ef; transform: translateY(-1px); }
+    .chip[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: none;
+    }
 
-        .submit-btn:hover {
-            background-color: #20407a;
-        }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: #eef2f7;
+    }
+    .mode-tab {
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 10px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .mode-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(15,23,42,.06);
+    }
 
-        .submit-btn i {
-            color: #f59e0b; 
-            font-size: 17px;
-        }
+    textarea, .text-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 15px 16px;
+      line-height: 1.65;
+      transition: .18s ease;
+    }
+    textarea { min-height: 128px; resize: vertical; }
+    textarea:focus, .text-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(124,58,237,.10);
+      outline: none;
+    }
+    .counter { margin-top: 7px; text-align: right; color: #9a8da9; font-size: 12px; }
 
-        /* 结果区域样式 */
-        .result-box {
-            margin-top: 24px;
-            border-top: 1px dashed #e2e8f0;
-            padding-top: 20px;
-            display: none;
-        }
+    .dropzone {
+      border: 1.5px dashed #cbb8ef;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fcfaff, #f7f2ff);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .dropzone:hover, .dropzone.dragging {
+      border-color: var(--primary);
+      background: #f3edff;
+    }
+    .dropzone-icon { font-size: 34px; margin-bottom: 8px; }
+    .dropzone strong { display: block; margin-bottom: 6px; }
+    .dropzone span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .hidden { display: none !important; }
 
-        .section-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #2b5297;
-            margin: 16px 0 8px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .image-preview {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface-soft);
+    }
+    .image-preview img {
+      width: 112px;
+      height: 150px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .image-meta { min-width: 0; }
+    .image-meta strong { display: block; margin-bottom: 6px; }
+    .image-meta p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .small-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-        .analysis-text {
-            font-size: 14px;
-            color: #475569;
-            line-height: 1.6;
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-            margin: 0;
-        }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { cursor: not-allowed; opacity: .58; transform: none; }
+    .btn-secondary { background: #efe9f8; color: var(--primary-dark); }
+    .btn-ghost { background: #fff; color: var(--muted); border: 1px solid var(--line); }
+    .btn-primary {
+      width: 100%;
+      padding: 16px 20px;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: none;
+      font-size: 16px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
 
-        .reply-card {
-            background: #f1f5f9;
-            padding: 12px 14px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
+    .examples { margin-top: 18px; }
+    .examples-title { margin-bottom: 9px; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .example-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .example-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #51445f;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .example-btn:hover { border-color: #cbb8ef; color: var(--primary-dark); }
 
-        .reply-style {
-            font-weight: bold;
-            color: #4f46e5;
-            margin-bottom: 4px;
-            display: inline-block;
-            background: #e0e7ff;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-        }
+    .status {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .status.show { display: block; }
+    .status.loading { background: #f1eaff; color: var(--primary-dark); }
+    .status.error { background: var(--red-bg); color: var(--red); }
+    .status.demo { background: var(--amber-bg); color: var(--amber); }
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 8px;
+      border: 2px solid rgba(124,58,237,.25);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      vertical-align: -2px;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-        .reply-content {
-            color: #1e293b;
-        }
+    .result { margin-top: 26px; padding-top: 24px; border-top: 1px dashed var(--line); }
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .result-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+    .temperature {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .temperature.warm { background: var(--green-bg); color: var(--green); }
+    .temperature.cold { background: #eaf1ff; color: var(--blue); }
+    .verdict {
+      margin: 0 0 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+    .analysis { margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; background: #f8fafc; color: #475569; line-height: 1.75; }
 
-        .loading {
-            text-align: center;
-            color: #64748b;
-            font-size: 14px;
-            margin-top: 15px;
-            display: none;
-        }
-    </style>
+    .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .signal-box { padding: 14px; border-radius: 16px; }
+    .signal-box.positive { background: var(--green-bg); }
+    .signal-box.risk { background: var(--red-bg); }
+    .signal-box h3 { margin: 0 0 8px; font-size: 14px; }
+    .signal-box ul { margin: 0; padding-left: 18px; color: #51445f; line-height: 1.65; font-size: 14px; }
+    .signal-box .empty { color: var(--muted); font-size: 14px; }
+
+    details.transcript {
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      padding: 13px 15px;
+    }
+    details.transcript summary { cursor: pointer; font-weight: 800; }
+    .transcript-list { display: grid; gap: 9px; margin-top: 14px; }
+    .bubble-row { display: flex; }
+    .bubble-row.me { justify-content: flex-end; }
+    .bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+      line-height: 1.55;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .bubble-row.me .bubble { background: #d9f99d; border-color: #bef264; }
+    .bubble-speaker { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; font-weight: 800; }
+
+    .section-title { margin: 22px 0 12px; font-size: 17px; }
+    .reply-list { display: grid; gap: 12px; }
+    .reply-card {
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .reply-card:hover { border-color: #cbb8ef; }
+    .reply-card.selected {
+      border-color: var(--primary);
+      background: #fbfdff;
+      box-shadow: none;
+    }
+    .reply-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .reply-style {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #e8eef8;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .selected-label { color: var(--primary); font-size: 12px; font-weight: 850; }
+    .reply-content { margin: 0 0 10px; font-size: 16px; font-weight: 750; line-height: 1.65; overflow-wrap: anywhere; }
+    .reply-why, .reply-risk { margin: 5px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .reply-actions { display: flex; gap: 8px; margin-top: 13px; }
+
+    .advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .advice-box { padding: 15px; border-radius: 16px; background: var(--surface-soft); }
+    .advice-box h3 { margin: 0 0 7px; font-size: 14px; }
+    .advice-box p { margin: 0; color: #51445f; line-height: 1.65; font-size: 14px; }
+
+    .share-panel {
+      margin-top: 22px;
+      padding: 17px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .share-panel h3 { margin: 0 0 7px; font-size: 17px; }
+    .share-panel p { margin: 0 0 14px; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .share-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .share-controls .btn { background: var(--blue); color: #fff; }
+    .share-controls .btn-outline { background: #fff; color: var(--primary-dark); border: 1px solid var(--line); }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .toggle-label input { width: 17px; height: 17px; accent-color: var(--blue); }
+    .share-preview { margin-top: 16px; text-align: center; }
+    .share-preview img {
+      width: min(330px, 100%);
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0,0,0,.28);
+    }
+
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .how-item {
+      padding: 16px;
+      border: 1px solid #eef2f7;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+    }
+    .how-item strong { display: block; margin-bottom: 6px; }
+    .how-item span { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    footer { margin-top: 26px; text-align: center; color: #9a8da9; font-size: 12px; line-height: 1.7; }
+
+    .simple-header { text-align: center; margin-bottom: 22px; }
+    .simple-header h1 { font-size: 32px; color: #8a4b7c; letter-spacing: .02em; }
+    .simple-header p { margin: 8px 0 0; color: #4a5568; font-size: 14px; font-weight: 550; }
+    .more-settings { margin: -2px 0 16px; }
+    .more-settings summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .more-settings .field { margin: 12px 0 0; }
+    .detail-analysis { margin-top: 16px; }
+    .detail-analysis > summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .examples { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .examples-title { margin: 0; }
+    footer { margin-top: 18px; }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 20px, 760px); padding-top: 14px; }
+      .topbar { margin-bottom: 24px; }
+      .privacy-pill { font-size: 11px; padding: 7px 9px; }
+      .card { border-radius: 20px; }
+      .signal-grid, .advice-grid, .how { grid-template-columns: 1fr; }
+      .image-preview { grid-template-columns: 88px 1fr; }
+      .image-preview img { width: 88px; height: 118px; }
+      .result-head { align-items: center; }
+      .bubble { max-width: 90%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
+  <main class="page">
+    <header class="simple-header">
+      <h1>✨ 恋爱军师</h1>
+      <p>你的顶级僚机，破译 TA 的潜台词</p>
+    </header>
 
-    <!-- 顶部标题区域：文字与图标 100% 视觉还原 -->
-    <div class="header-container">
-        <div class="header-title-wrapper">
-            <!-- 还原原图中的星芒/灵感图标样式 -->
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <h1>恋爱军师</h1>
+    <section class="card" aria-label="恋爱军师分析工具">
+      <div class="mode-tabs" role="tablist" aria-label="输入方式">
+        <button class="mode-tab" id="textTab" type="button" role="tab" aria-selected="true">✍️ 输入文字</button>
+        <button class="mode-tab" id="imageTab" type="button" role="tab" aria-selected="false">🖼️ 上传截图</button>
+      </div>
+
+      <div id="textPanel">
+        <label class="field-label" for="userInput">请输入女生的原话：</label>
+        <textarea id="userInput" maxlength="2000" placeholder="例如：女生说大姨妈来了..."></textarea>
+        <div class="counter"><span id="charCount">0</span> / 2000</div>
+      </div>
+
+      <div id="imagePanel" class="hidden">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="上传聊天截图">
+          <div class="dropzone-icon" aria-hidden="true">📸</div>
+          <strong>点击上传聊天截图</strong>
+          <span>也可以拖拽或粘贴图片<br>建议先遮住头像、昵称和手机号</span>
         </div>
-        <p>你的顶级僚机，破译TA的潜台词</p>
-    </div>
-
-    <!-- 核心对话卡片 -->
-    <div class="card-container">
-        <div class="input-label">
-            <i class="fa-solid fa-comment-alt"></i> 请输入女生的原话：
+        <input class="hidden" id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+        <div class="image-preview hidden" id="imagePreview">
+          <img id="previewImg" alt="聊天截图预览">
+          <div class="image-meta">
+            <strong>截图已准备好</strong>
+            <p id="imageMetaText"></p>
+            <div class="small-actions">
+              <button class="btn btn-secondary" id="replaceImageBtn" type="button">换一张</button>
+              <button class="btn btn-ghost" id="removeImageBtn" type="button">删除</button>
+            </div>
+          </div>
         </div>
-        
-        <textarea id="userInput" placeholder="例如：女生说大姨妈来了..."></textarea>
-        
-        <button class="submit-btn" id="submitBtn">
-            <i class="fa-solid fa-bolt"></i> 局势诊断 & 绝杀回复
-        </button>
+        <div style="height:14px"></div>
+        <label class="field-label" for="contextInput">补充一句背景 <span class="field-hint">可选</span></label>
+        <input class="text-input" id="contextInput" maxlength="500" placeholder="例如：刚约她周末吃饭，她这样回我">
+      </div>
 
-        <!-- 加载中 -->
-        <div class="loading" id="loading">
-            <i class="fa-solid fa-spinner fa-spin"></i> 军师正在深度复盘局势，请稍候...
+      <div class="examples">
+        <div class="examples-title">示例：</div>
+        <div class="example-row" id="exampleRow"></div>
+      </div>
+
+      <div style="height:20px"></div>
+      <button class="btn btn-primary" id="submitBtn" type="button">⚡ 局势诊断 &amp; 绝杀回复</button>
+      <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+
+      <section class="result hidden" id="resultBox" aria-live="polite">
+        <h3 class="section-title">✨ 【建议话术】</h3>
+        <div class="reply-list" id="replyList"></div>
+
+        <div class="small-actions" style="margin-top:14px">
+          <button class="btn btn-secondary" id="regenerateBtn" type="button">🔄 换一批回复</button>
         </div>
 
-        <!-- 结果区域 -->
-        <div class="result-box" id="resultBox">
-            <div class="section-title"><i class="fa-solid fa-brain"></i> 【军师分析】</div>
-            <p class="analysis-text" id="analysisText"></p>
-
-            <div class="section-title"><i class="fa-solid fa-shield-halved"></i> 【是否为测试】</div>
-            <p class="analysis-text" id="isTestText" style="display: inline-block; padding: 4px 12px; font-weight: bold;"></p>
-
-            <div class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 【建议话术】</div>
-            <div id="repliesContainer"></div>
+        <div class="share-panel">
+          <h3>生成分享卡片</h3>
+          <p>把判断和选中的回复做成图片，保存后发小红书或抖音。默认不包含原截图。</p>
+          <div class="share-controls">
+            <button class="btn" id="makeCardBtn" type="button">生成图片</button>
+            <button class="btn btn-outline hidden" id="saveCardBtn" type="button">保存图片</button>
+            <button class="btn btn-outline hidden" id="shareCardBtn" type="button">分享</button>
+            <button class="btn btn-outline" id="copyShareTextBtn" type="button">复制文案</button>
+            <label class="toggle-label"><input type="checkbox" id="hideOriginalToggle">隐藏原话</label>
+          </div>
+          <div class="share-preview hidden" id="sharePreview">
+            <img id="sharePreviewImg" alt="生成的分享卡片预览">
+          </div>
         </div>
-    </div>
+      </section>
+    </section>
 
-    <script>
-        document.getElementById('submitBtn').addEventListener('click', async () => {
-            const userInput = document.getElementById('userInput').value.trim();
-            const loading = document.getElementById('loading');
-            const resultBox = document.getElementById('resultBox');
-            const submitBtn = document.getElementById('submitBtn');
+    <footer>截图只用于本次分析，不保存。</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const EXAMPLES = ['随便吧','最近有点忙，改天吧','你人挺好的'];
+      const state = { mode:'text',  imageFile:null, imageUrl:'', lastInput:'', lastResult:null, selectedReply:0, loading:false };
+      const els = {};
+      ['textTab','imageTab','textPanel','imagePanel','userInput','charCount','dropzone','imageInput','imagePreview','previewImg','imageMetaText','replaceImageBtn','removeImageBtn','contextInput','exampleRow','submitBtn','statusBox','resultBox','replyList','regenerateBtn','makeCardBtn','saveCardBtn','shareCardBtn','copyShareTextBtn','hideOriginalToggle','sharePreview','sharePreviewImg'].forEach(id=>els[id]=$(id));
 
-            if (!userInput) {
-                alert('请先输入女生的话！');
-                return;
-            }
+      function showStatus(text,type){ els.statusBox.textContent=text||''; els.statusBox.className='status'+(type?' '+type:''); els.statusBox.style.display=text?'block':'none'; }
+      function setMode(mode){
+        state.mode=mode;
+        els.textTab.setAttribute('aria-selected',String(mode==='text'));
+        els.imageTab.setAttribute('aria-selected',String(mode==='image'));
+        els.textPanel.classList.toggle('hidden',mode!=='text');
+        els.imagePanel.classList.toggle('hidden',mode!=='image');
+      }
+      els.textTab.addEventListener('click',()=>setMode('text'));
+      els.imageTab.addEventListener('click',()=>setMode('image'));
+      els.userInput.addEventListener('input',()=>{els.charCount.textContent=String(els.userInput.value.length);});
+      EXAMPLES.forEach(text=>{
+        const b=document.createElement('button'); b.type='button'; b.className='example-chip'; b.textContent='“'+text+'”';
+        b.addEventListener('click',()=>{setMode('text');els.userInput.value=text;els.charCount.textContent=String(text.length);els.userInput.focus();});
+        els.exampleRow.appendChild(b);
+      });
+      function setImage(file){
+        if(!file) return;
+        if(!/^image\/(jpeg|png|webp)$/.test(file.type)){showStatus('只支持 JPG、PNG、WebP 图片。','error');return;}
+        state.imageFile=file;
+        if(state.imageUrl) URL.revokeObjectURL(state.imageUrl);
+        state.imageUrl=URL.createObjectURL(file);
+        els.previewImg.src=state.imageUrl;
+        els.imageMetaText.textContent=file.name+' · '+Math.max(1,Math.round(file.size/1024))+' KB';
+        els.imagePreview.classList.remove('hidden');
+        els.dropzone.classList.add('hidden');
+      }
+      els.dropzone.addEventListener('click',()=>els.imageInput.click());
+      els.dropzone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();els.imageInput.click();}});
+      els.imageInput.addEventListener('change',()=>setImage(els.imageInput.files[0]));
+      els.replaceImageBtn.addEventListener('click',()=>els.imageInput.click());
+      els.removeImageBtn.addEventListener('click',()=>{state.imageFile=null;els.imageInput.value='';els.imagePreview.classList.add('hidden');els.dropzone.classList.remove('hidden');});
+      ['dragover','dragleave','drop'].forEach(name=>els.dropzone.addEventListener(name,e=>{e.preventDefault();if(name==='drop')setImage(e.dataTransfer.files[0]);}));
+      document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){setMode('image');setImage(f);}});
 
-            loading.style.display = 'block';
-            resultBox.style.display = 'none';
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.7';
-
-            try {
-                const response = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userInput })
-                });
-
-                const resData = await response.json();
-
-                if (resData.success && resData.data) {
-                    const aiData = resData.data;
-                    document.getElementById('analysisText').innerText = aiData.analysis || '暂无深层分析';
-                    document.getElementById('isTestText').innerText = aiData.isTest || '否';
-                    
-                    if (aiData.isTest === '是') {
-                        document.getElementById('isTestText').style.color = '#ef4444';
-                        document.getElementById('isTestText').style.backgroundColor = '#fee2e2';
-                    } else {
-                        document.getElementById('isTestText').style.color = '#10b981';
-                        document.getElementById('isTestText').style.backgroundColor = '#ecfdf5';
-                    }
-
-                    const container = document.getElementById('repliesContainer');
-                    container.innerHTML = '';
-
-                    if (aiData.replies && aiData.replies.length > 0) {
-                        aiData.replies.forEach(item => {
-                            const replyCard = document.createElement('div');
-                            replyCard.className = 'reply-card';
-                            replyCard.innerHTML = `
-                                <span class="reply-style">[${item.style}]</span>
-                                <div class="reply-content">${item.content}</div>
-                            `;
-                            container.appendChild(replyCard);
-                        });
-                    } else {
-                        container.innerHTML = '<div class="reply-card">未生成有效话术</div>';
-                    }
-
-                    resultBox.style.display = 'block';
-                } else {
-                    alert('网络异常：' + (resData.message || '未知错误'));
-                }
-            } catch (error) {
-                console.error(error);
-                alert('网络连接异常，请重试。');
-            } finally {
-                loading.style.display = 'none';
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-            }
+      async function copyText(text,btn){
+        try{await navigator.clipboard.writeText(text);}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+        if(btn){const o=btn.textContent;btn.textContent='已复制 ✓';setTimeout(()=>btn.textContent=o,1500);}
+      }
+      function renderReplies(replies){
+        els.replyList.replaceChildren();
+        replies.forEach((reply,index)=>{
+          const card=document.createElement('div');card.className='reply-card'+(index===state.selectedReply?' selected':'');
+          card.addEventListener('click',()=>{state.selectedReply=index;renderReplies(replies);});
+          const top=document.createElement('div');top.className='reply-top';
+          const style=document.createElement('span');style.className='reply-style';style.textContent='['+(reply.style||'')+']';top.appendChild(style);
+          const content=document.createElement('p');content.className='reply-content';content.textContent=reply.content||'';
+          const actions=document.createElement('div');actions.className='reply-actions';
+          const copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='btn btn-secondary';copyBtn.textContent='复制这条';
+          copyBtn.addEventListener('click',e=>{e.stopPropagation();copyText(reply.content||'',copyBtn);});
+          actions.appendChild(copyBtn);
+          card.append(top,content,actions);
+          els.replyList.appendChild(card);
         });
-    </script>
+      }
+      function renderResult(data){
+        state.lastResult=data;state.selectedReply=0;
+        renderReplies(data.replies||[]);
+        els.resultBox.classList.remove('hidden');
+        els.sharePreview.classList.add('hidden');els.saveCardBtn.classList.add('hidden');els.shareCardBtn.classList.add('hidden');
+        setTimeout(()=>els.resultBox.scrollIntoView({behavior:'smooth',block:'start'}),60);
+      }
+      async function analyze(userInput){
+        if(state.loading) return;
+        state.loading=true;els.submitBtn.disabled=true;els.regenerateBtn.disabled=true;
+        showStatus('军师正在深度复盘局势，请稍候...','loading');
+        try{
+          const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userInput})});
+          const resData=await response.json();
+          if(resData.success&&resData.data){state.lastInput=userInput;renderResult(resData.data);showStatus('','');}
+          else showStatus('网络异常：'+(resData.error||resData.message||'未知错误'),'error');
+        }catch(e){showStatus('网络连接异常，请重试。','error');}
+        finally{state.loading=false;els.submitBtn.disabled=false;els.regenerateBtn.disabled=false;}
+      }
+      async function ocrImage(file){
+        showStatus('正在识别截图文字...','loading');
+        if(!window.Tesseract){
+          await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});
+        }
+        const {data}=await window.Tesseract.recognize(file,'chi_sim+eng');
+        return (data.text||'').replace(/\n{3,}/g,'\n\n').trim();
+      }
+      els.submitBtn.addEventListener('click',async()=>{
+        if(state.mode==='text'){
+          const text=els.userInput.value.trim();
+          if(!text){showStatus('请先输入女生的话！','error');return;}
+          analyze(text);
+        }else{
+          if(!state.imageFile){showStatus('先上传聊天截图。','error');return;}
+          try{
+            const text=await ocrImage(state.imageFile);
+            if(!text){showStatus('截图文字没识别出来，换一张清晰的，或者切到输入文字。','error');return;}
+            const context=els.contextInput.value.trim();
+            analyze((context?'背景：'+context+'\n':'')+'聊天记录：\n'+text);
+          }catch(e){showStatus('截图识别失败，换一张清晰的，或者切到输入文字。','error');}
+        }
+      });
+      els.regenerateBtn.addEventListener('click',()=>{if(state.lastInput)analyze(state.lastInput);});
+
+      let cardBlob=null;
+      function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+        const chars=[...text];let line='',lines=0;
+        for(const ch of chars){
+          if(ctx.measureText(line+ch).width>maxWidth){ctx.fillText(line,x,y);y+=lineHeight;lines++;line=ch;if(lines>=maxLines)return y;}
+          else line+=ch;
+        }
+        if(line&&lines<maxLines){ctx.fillText(line,x,y);y+=lineHeight;}
+        return y;
+      }
+      els.makeCardBtn.addEventListener('click',()=>{
+        if(!state.lastResult)return;
+        const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#f4f6f8';ctx.fillRect(0,0,1080,1440);
+        ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(60,60,960,1320,48);ctx.fill();
+        ctx.fillStyle='#8a4b7c';ctx.font='bold 64px sans-serif';ctx.fillText('✨ 恋爱军师',112,180);
+        let y=270;
+        if(!els.hideOriginalToggle.checked&&state.lastInput){
+          ctx.fillStyle='#64748b';ctx.font='34px sans-serif';
+          y=wrapText(ctx,'她说：'+state.lastInput.split('\n')[0],112,y,856,48,3)+30;
+        }
+        const reply=(state.lastResult.replies||[])[state.selectedReply];
+        if(reply){
+          ctx.fillStyle='#2b5297';ctx.font='bold 40px sans-serif';ctx.fillText('【建议话术】',112,y);y+=64;
+          ctx.fillStyle='#4f46e5';ctx.font='bold 32px sans-serif';ctx.fillText('['+(reply.style||'')+']',112,y);y+=56;
+          ctx.fillStyle='#1e293b';ctx.font='bold 44px sans-serif';
+          y=wrapText(ctx,reply.content||'',112,y,856,62,5);
+        }
+        ctx.fillStyle='#94a3b8';ctx.font='30px sans-serif';ctx.fillText('lovehelper.top',112,1310);
+        canvas.toBlob(blob=>{cardBlob=blob;els.sharePreviewImg.src=URL.createObjectURL(blob);els.sharePreview.classList.remove('hidden');els.saveCardBtn.classList.remove('hidden');els.shareCardBtn.classList.remove('hidden');},'image/png');
+      });
+      els.saveCardBtn.addEventListener('click',()=>{if(!cardBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download='恋爱军师.png';a.click();});
+      els.shareCardBtn.addEventListener('click',async()=>{if(!cardBlob)return;const file=new File([cardBlob],'恋爱军师.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else els.saveCardBtn.click();});
+      els.copyShareTextBtn.addEventListener('click',e=>{
+        if(!state.lastResult)return;
+        const reply=(state.lastResult.replies||[])[state.selectedReply];
+        copyText(reply?reply.content:'',e.currentTarget);
+      });
+    })();
+  </script>
 </body>
 </html>
